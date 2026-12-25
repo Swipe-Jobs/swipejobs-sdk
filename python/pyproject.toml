@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swipejobs"
+version = "0.1.0"
+description = "Python SDK, CLI, and MCP stdio bridge for SwipeJobs (swipejobs.ru) Public Job Vacancies, Salary Benchmarks, and Anti-Scam API"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{name = "SwipeJobs", email = "hello@swipejobs.ru"}]
+keywords = ["swipejobs", "jobs", "vacancies", "russia", "mcp", "salary", "anti-scam", "api"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://swipejobs.ru/developers"
+Repository = "https://github.com/Swipe-Jobs/swipejobs-sdk"
+Documentation = "https://swipejobs.ru/api/v1/public/openapi.json"
+
+[project.scripts]
+swipejobs = "swipejobs.cli:main"
+swipejobs-mcp = "swipejobs.mcp_stdio:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

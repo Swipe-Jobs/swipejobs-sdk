@@ -1,0 +1,52 @@
+{
+  "name": "swipejobs-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency Node.js/TypeScript SDK, CLI, and MCP server bridge for SwipeJobs (swipejobs.ru) Russian job vacancies, salary benchmarks, and anti-scam API",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "swipejobs-mcp": "./bin/cli.js",
+    "swipejobs": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/client.test.js"
+  },
+  "keywords": [
+    "swipejobs",
+    "mcp",
+    "model-context-protocol",
+    "jobs",
+    "vacancies",
+    "russia",
+    "salary",
+    "anti-scam",
+    "claude",
+    "cursor"
+  ],
+  "author": "SwipeJobs <hello@swipejobs.ru>",
+  "license": "MIT",
+  "homepage": "https://swipejobs.ru/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Swipe-Jobs/swipejobs-sdk.git",
+    "directory": "node"
+  },
+  "bugs": {
+    "url": "https://github.com/Swipe-Jobs/swipejobs-sdk/issues"
+  }
+}

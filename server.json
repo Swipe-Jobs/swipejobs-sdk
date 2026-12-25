@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ru.swipejobs/mcp",
+  "description": "Search open Russian job vacancies (remote, hybrid, office), query RUB salary benchmarks (P25/median/P75), and run anti-scam checks on job postings via SwipeJobs (swipejobs.ru).",
+  "repository": {
+    "url": "https://github.com/Swipe-Jobs/swipejobs-sdk",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://swipejobs.ru/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "swipejobs-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "swipejobs",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
