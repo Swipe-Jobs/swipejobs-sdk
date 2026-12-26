@@ -1,5 +1,7 @@
 # SwipeJobs Public API, MCP Server & SDKs (Python / Node.js)
 
+[![SwipeJobs MCP server](https://glama.ai/mcp/servers/Swipe-Jobs/swipejobs-sdk/badges/score.svg)](https://glama.ai/mcp/servers/Swipe-Jobs/swipejobs-sdk)
+
 Official open-source SDKs, CLI tools, and MCP bridge for **[SwipeJobs](https://swipejobs.ru)** (Russian job search platform, unrelated to US shift-work app `swipejobs.com`).
 
 - **Developer Portal & Live Docs:** https://swipejobs.ru/developers
@@ -7,6 +9,7 @@ Official open-source SDKs, CLI tools, and MCP bridge for **[SwipeJobs](https://s
 - **Public OpenAPI 3.1 Spec:** https://swipejobs.ru/api/v1/public/openapi.json
 - **Python Package (PyPI):** `swipejobs` (zero dependencies)
 - **Node.js / TypeScript Package (npm):** `swipejobs-mcp` (zero dependencies)
+- **Glama MCP Directory:** https://glama.ai/mcp/servers/Swipe-Jobs/swipejobs-sdk
 
 ## What You Can Do
 
