@@ -11,8 +11,9 @@ from typing import Optional
 DEFAULT_MCP_URL = "https://swipejobs.ru/mcp"
 
 
-def run_stdio_bridge(mcp_url: Optional[str] = None) -> None:
+def run_stdio_bridge(mcp_url: Optional[str] = None, api_key: Optional[str] = None) -> None:
     endpoint = (mcp_url or os.environ.get("SWIPEJOBS_MCP_URL") or DEFAULT_MCP_URL).strip()
+    key = (api_key if api_key is not None else os.environ.get("SWIPEJOBS_API_KEY") or "").strip() or None
     session_id: Optional[str] = None
 
     for raw_line in sys.stdin:
@@ -30,8 +31,10 @@ def run_stdio_bridge(mcp_url: Optional[str] = None) -> None:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "swipejobs-python-mcp/0.1.0",
+            "User-Agent": "swipejobs-python-mcp/0.1.1",
         }
+        if key:
+            headers["X-API-Key"] = key
         if session_id:
             headers["Mcp-Session-Id"] = session_id
 

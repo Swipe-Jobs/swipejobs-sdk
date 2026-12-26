@@ -6,7 +6,7 @@
     "url": "https://github.com/Swipe-Jobs/swipejobs-sdk",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -17,7 +17,7 @@
     {
       "registryType": "npm",
       "identifier": "swipejobs-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       }
@@ -25,7 +25,7 @@
     {
       "registryType": "pypi",
       "identifier": "swipejobs",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       }

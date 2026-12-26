@@ -25,6 +25,7 @@ def _fmt_salary(item: dict) -> str:
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="swipejobs", description="SwipeJobs Public API CLI & MCP server")
     p.add_argument("--base-url", default=DEFAULT_BASE_URL, help="API base URL (default: https://swipejobs.ru)")
+    p.add_argument("--api-key", default=None, help="Personal API key (or set SWIPEJOBS_API_KEY)")
     p.add_argument("--json", action="store_true", dest="as_json", help="Output raw JSON")
     sub = p.add_subparsers(dest="command", required=True)
 
@@ -69,10 +70,10 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[list[str]] = None) -> int:
     args = _build_parser().parse_args(argv)
     if args.command == "mcp":
-        run_stdio_bridge(args.mcp_url or f"{args.base_url.rstrip('/')}/mcp")
+        run_stdio_bridge(args.mcp_url or f"{args.base_url.rstrip('/')}/mcp", api_key=args.api_key)
         return 0
 
-    client = SwipeJobsClient(base_url=args.base_url)
+    client = SwipeJobsClient(base_url=args.base_url, api_key=args.api_key)
     try:
         if args.command == "search":
             wf = "remote" if args.remote else args.work_format

@@ -51,14 +51,15 @@ async function main() {
 
   const { positional, flags } = parseFlags(argv.slice(1));
   const baseUrl = typeof flags["base-url"] === "string" ? flags["base-url"] : DEFAULT_BASE_URL;
+  const apiKey = typeof flags["api-key"] === "string" ? flags["api-key"] : undefined;
 
   if (cmd === "mcp") {
     const mcpUrl = typeof flags["mcp-url"] === "string" ? flags["mcp-url"] : `${baseUrl.replace(/\/+$/, "")}/mcp`;
-    await runStdioBridge(mcpUrl);
+    await runStdioBridge(mcpUrl, apiKey);
     return;
   }
 
-  const client = new SwipeJobsClient({ baseUrl });
+  const client = new SwipeJobsClient({ baseUrl, apiKey });
   const asJson = Boolean(flags.json);
 
   if (cmd === "search") {

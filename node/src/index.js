@@ -20,12 +20,14 @@ export class SwipeJobsAPIError extends Error {
 
 export class SwipeJobsClient {
   /**
-   * @param {{ baseUrl?: string; timeoutMs?: number; userAgent?: string }} [options]
+   * @param {{ baseUrl?: string; apiKey?: string; timeoutMs?: number; userAgent?: string }} [options]
    */
   constructor(options = {}) {
     this.baseUrl = (options.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, "");
+    const rawKey = options.apiKey !== undefined ? options.apiKey : (typeof process !== "undefined" ? process.env.SWIPEJOBS_API_KEY : undefined);
+    this.apiKey = rawKey ? String(rawKey).trim() || null : null;
     this.timeoutMs = options.timeoutMs ?? 30_000;
-    this.userAgent = options.userAgent || "swipejobs-node/0.1.0";
+    this.userAgent = options.userAgent || "swipejobs-node/0.1.1";
   }
 
   /**
@@ -49,6 +51,9 @@ export class SwipeJobsClient {
       Accept: "application/json",
       "User-Agent": this.userAgent,
     };
+    if (this.apiKey) {
+      headers["X-API-Key"] = this.apiKey;
+    }
     let body;
     if (opts.body !== undefined) {
       headers["Content-Type"] = "application/json";

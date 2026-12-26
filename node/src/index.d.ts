@@ -92,9 +92,10 @@ export declare class SwipeJobsAPIError extends Error {
 
 export declare class SwipeJobsClient {
   baseUrl: string;
+  apiKey: string | null;
   timeoutMs: number;
   userAgent: string;
-  constructor(options?: { baseUrl?: string; timeoutMs?: number; userAgent?: string });
+  constructor(options?: { baseUrl?: string; apiKey?: string; timeoutMs?: number; userAgent?: string });
   searchVacancies(params?: SearchVacanciesParams): Promise<SearchVacanciesResponse>;
   getVacancy(vacancyId: string): Promise<VacancyDetail>;
   listCategories(): Promise<{ total: number; items: Array<{ slug: string; name: string; open_vacancies: number; url: string }> }>;

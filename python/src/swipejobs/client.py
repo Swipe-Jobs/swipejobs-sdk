@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -33,10 +34,12 @@ class SwipeJobsClient:
     def __init__(
         self,
         base_url: str = DEFAULT_BASE_URL,
+        api_key: Optional[str] = None,
         timeout: float = 30.0,
-        user_agent: str = "swipejobs-python/0.1.0",
+        user_agent: str = "swipejobs-python/0.1.1",
     ):
         self.base_url = base_url.rstrip("/")
+        self.api_key = (api_key if api_key is not None else os.environ.get("SWIPEJOBS_API_KEY") or "").strip() or None
         self.timeout = timeout
         self.user_agent = user_agent
 
@@ -59,6 +62,8 @@ class SwipeJobsClient:
             "Accept": "application/json",
             "User-Agent": self.user_agent,
         }
+        if self.api_key:
+            headers["X-API-Key"] = self.api_key
         data: Optional[bytes] = None
         if json_body is not None:
             headers["Content-Type"] = "application/json"

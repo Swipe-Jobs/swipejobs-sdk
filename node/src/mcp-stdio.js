@@ -6,8 +6,9 @@ export const DEFAULT_MCP_URL = "https://swipejobs.ru/mcp";
  * Zero-dependency stdio MCP bridge forwarding JSON-RPC 2.0 lines to https://swipejobs.ru/mcp.
  * @param {string} [mcpUrl]
  */
-export async function runStdioBridge(mcpUrl) {
+export async function runStdioBridge(mcpUrl, apiKey) {
   const endpoint = (mcpUrl || process.env.SWIPEJOBS_MCP_URL || DEFAULT_MCP_URL).trim();
+  const key = (apiKey !== undefined ? apiKey : process.env.SWIPEJOBS_API_KEY || "").trim() || null;
   let sessionId = null;
 
   const rl = readline.createInterface({
@@ -32,8 +33,9 @@ export async function runStdioBridge(mcpUrl) {
     const headers = {
       "Content-Type": "application/json",
       Accept: "application/json",
-      "User-Agent": "swipejobs-node-mcp/0.1.0",
+      "User-Agent": "swipejobs-node-mcp/0.1.1",
     };
+    if (key) headers["X-API-Key"] = key;
     if (sessionId) headers["Mcp-Session-Id"] = sessionId;
 
     try {

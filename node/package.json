@@ -1,6 +1,6 @@
 {
   "name": "swipejobs-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency Node.js/TypeScript SDK, CLI, and MCP server bridge for SwipeJobs (swipejobs.ru) Russian job vacancies, salary benchmarks, and anti-scam API",
   "type": "module",
   "main": "./src/index.js",

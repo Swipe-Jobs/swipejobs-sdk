@@ -80,10 +80,11 @@ console.log(jobs.items);
 
 ---
 
-## Rate Limits & Attribution
+## Rate Limits & API Keys
 
-- Public read endpoints: **60 req/min**, **1000 req/day** per IP (no API key required).
-- Anti-scam endpoint (`POST /api/v1/public/fraud-check`): **3 free checks/day** per IP.
+- **Anonymous (no key, per IP):** `10 req/min`, `50 req/day` (persisted), max `limit=10`, `offset<=30`, `1` fraud check/day.
+- **Free Personal API Key (`sj_live_...`):** create in 1 click at https://swipejobs.ru/developers after signing in (`30 req/min`, `300 req/day`, max `limit=20`, `offset<=80`, `3` fraud checks/day). Pass via `X-API-Key: sj_live_...` header or `SWIPEJOBS_API_KEY` env var.
+- **Interactive API Reference:** https://swipejobs.ru/developers/reference
 - Keep the direct `url` pointing to `https://swipejobs.ru/vacancy/<id>` when displaying vacancies to end users.
 
 ## Related Open-Source Tools
