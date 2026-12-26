@@ -12,8 +12,8 @@
     }
   },
   "bin": {
-    "swipejobs-mcp": "./bin/cli.js",
-    "swipejobs": "./bin/cli.js"
+    "swipejobs-mcp": "bin/cli.js",
+    "swipejobs": "bin/cli.js"
   },
   "files": [
     "bin/",
@@ -43,7 +43,7 @@
   "homepage": "https://swipejobs.ru/developers",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Swipe-Jobs/swipejobs-sdk.git",
+    "url": "git+https://github.com/Swipe-Jobs/swipejobs-sdk.git",
     "directory": "node"
   },
   "bugs": {
